@@ -134,8 +134,9 @@ footer[aria-label="Site Info"] {
 }
 
 /* ---------- 6. 极淡点阵背景 ---------- */
+/* 浓度 0.22：浅色下是 #e3 左右的灰点，深色下是 #31 左右的亮点，两边都能看见又不抢注意力 */
 body {
-  background-image: radial-gradient(rgba(128, 128, 128, 0.1) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(128, 128, 128, 0.22) 1px, transparent 1px);
   background-size: 22px 22px;
   background-attachment: fixed;
 }
