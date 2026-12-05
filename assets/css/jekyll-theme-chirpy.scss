@@ -132,3 +132,10 @@ footer[aria-label="Site Info"] {
 .card.tags .card-header a[href^="/tags/"] {
   font-size: 1.05rem;
 }
+
+/* ---------- 6. 极淡点阵背景 ---------- */
+body {
+  background-image: radial-gradient(rgba(128, 128, 128, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
