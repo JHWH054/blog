@@ -1,0 +1,49 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ============================================================
+   以上是主题样式，不要动。
+   以下是你自己的样式，写在最末尾，会覆盖主题的默认值。
+   改完保存 → commit → push，一两分钟后线上生效。
+   ============================================================ */
+
+/* 示例 1：正文字号调大一点（默认 1rem，改成 1.0625rem 约等于 17px） */
+/*
+body {
+  font-size: 1.0625rem;
+}
+*/
+
+/* 示例 2：链接改用别的颜色（默认是蓝色 #2a7ae2） */
+/*
+a {
+  color: #b03060;
+}
+*/
+
+/* 示例 3：二级标题下面加一条细线，分段更清楚 */
+/*
+h2 {
+  border-bottom: 1px solid var(--main-border-color);
+  padding-bottom: .35em;
+}
+*/
+
+/* 示例 4：代码块超过 20 行时出现纵向滚动条，避免文章被撑长 */
+/*
+.highlight {
+  overflow-y: auto;
+  max-height: 20rem;
+}
+*/
