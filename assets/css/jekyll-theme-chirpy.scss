@@ -14,36 +14,37 @@
 
 /* ============================================================
    以上是主题样式，不要动。
-   以下是你自己的样式，写在最末尾，会覆盖主题的默认值。
-   改完保存 → commit → push，一两分钟后线上生效。
+   以下几组可以按需注释掉，改完 push，一两分钟后生效。
+   记得强刷（Ctrl + F5），CSS 缓存很深。
    ============================================================ */
 
-/* 示例 1：正文字号调大一点（默认 1rem，改成 1.0625rem 约等于 17px） */
-/*
-body {
-  font-size: 1.0625rem;
+/* ---------- 1. 隐藏首页右侧“最近更新”栏，把宽度让给正文 ---------- */
+#panel-wrapper {
+  display: none !important;
 }
-*/
 
-/* 示例 2：链接改用别的颜色（默认是蓝色 #2a7ae2） */
-/*
-a {
-  color: #b03060;
+/* 主内容原本只占 75% 宽（因为有右栏），现在铺满并限制在 860px */
+#main-wrapper > main,
+#main-wrapper > #tail-wrapper {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 860px;
 }
-*/
 
-/* 示例 3：二级标题下面加一条细线，分段更清楚 */
-/*
-h2 {
-  border-bottom: 1px solid var(--main-border-color);
-  padding-bottom: .35em;
+/* ---------- 2. 隐藏首页顶部的“首页”面包屑 ---------- */
+/* 只在面包屑仅有一项时隐藏，文章页有“首页 > 文章名”两项，会保留 */
+#breadcrumb:has(> span:only-child) {
+  display: none !important;
 }
-*/
 
-/* 示例 4：代码块超过 20 行时出现纵向滚动条，避免文章被撑长 */
-/*
-.highlight {
-  overflow-y: auto;
-  max-height: 20rem;
+/* ---------- 3. 文章摘要更好读 ---------- */
+.card-text.content {
+  font-size: 0.95rem;
+  line-height: 1.72;
 }
-*/
+
+/* ---------- 4. 页脚文字提亮 ---------- */
+footer[aria-label="Site Info"] {
+  color: var(--text-color) !important;
+  opacity: 0.75;
+}
