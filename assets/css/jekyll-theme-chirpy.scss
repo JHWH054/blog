@@ -48,3 +48,87 @@ footer[aria-label="Site Info"] {
   color: var(--text-color) !important;
   opacity: 0.75;
 }
+
+/* ---------- 5. 分类页卡片：压扁、加圆角、去掉箭头、整块可点 ---------- */
+.card.categories {
+  border-radius: 16px !important;
+  border: 1px solid rgba(128, 128, 128, 0.18) !important;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  background-color: var(--card-bg);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.card.categories:hover {
+  border-color: rgba(128, 128, 128, 0.45) !important;
+  background-color: rgba(127, 127, 127, 0.07);
+}
+
+/* 卡片头部压扁：上下留白减半 */
+.card.categories .card-header {
+  position: relative;
+  padding: 0.45rem 1rem !important;
+  border-bottom: none !important;
+  background-color: transparent !important;
+  border-radius: 16px;
+}
+
+/* 隐藏右侧的展开箭头 */
+.card.categories .category-trigger {
+  display: none !important;
+}
+
+/* 把分类链接的点击区扩展到整个卡片头部，点哪都能进去 */
+.card.categories .card-header a[href^="/categories/"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+/* 分类名稍大一点，跟压扁后的比例更协调 */
+.card.categories .card-header a[href^="/categories/"] {
+  font-size: 1.05rem;
+}
+
+/* 标签页（/tags/）同样处理，两个页面外观统一 */
+.card.tags {
+  border-radius: 16px !important;
+  border: 1px solid rgba(128, 128, 128, 0.18) !important;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  background-color: var(--card-bg);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.card.tags:hover {
+  border-color: rgba(128, 128, 128, 0.45) !important;
+  background-color: rgba(127, 127, 127, 0.07);
+}
+
+.card.tags .card-header {
+  position: relative;
+  padding: 0.45rem 1rem !important;
+  border-bottom: none !important;
+  background-color: transparent !important;
+  border-radius: 16px;
+}
+
+.card.tags .tag-trigger {
+  display: none !important;
+}
+
+.card.tags .card-header a[href^="/tags/"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  border-radius: 16px;
+}
+
+.card.tags .card-header a[href^="/tags/"] {
+  font-size: 1.05rem;
+}
