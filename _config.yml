@@ -27,7 +27,7 @@ description: >- # used by seo meta and the atom feed
 url: "https://200654.xyz"
 
 github:
-  username: your-username # change to your GitHub username
+  username: JHWH054 # change to your GitHub username
 
 twitter:
   username: # change to your Twitter username
@@ -35,12 +35,12 @@ twitter:
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: 你的名字
-  email: you@example.com # change to your email address
+  name: Jh
+  email: wangkenkou@126.com # change to your email address
   fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
   links:
     # The first element serves as the copyright owner's link
-    - https://github.com/your-username # change to your GitHub homepage
+    - https://github.com/JHWH054 # change to your GitHub homepage
     # Uncomment below to add more social links
     # - https://twitter.com/username
     # - https://www.linkedin.com/in/username
@@ -99,7 +99,7 @@ theme_mode: # [light | dark]
 cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar:
+avatar: /assets/img/avatar.png
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.

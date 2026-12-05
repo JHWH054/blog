@@ -19,8 +19,8 @@ order: 4
 
 ### 关于我
 
-- GitHub：[your-username](https://github.com/your-username)
-- 邮箱：you@example.com
+- GitHub：[JHWH054](https://github.com/JHWH054)
+- 邮箱：wangkenkou@126.com
 
 ### 这个站点怎么来的
 
