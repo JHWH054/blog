@@ -23,8 +23,8 @@ description: >- # used by seo meta and the atom feed
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-# 站点正式地址，末尾不要带斜杠。绑定自定义域名后改成新域名
-url: "https://jh-blog.pages.dev"
+# 站点正式地址，末尾不要带斜杠
+url: "https://200654.xyz"
 
 github:
   username: your-username # change to your GitHub username
