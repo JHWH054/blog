@@ -13,170 +13,139 @@
 ';
 
 /* ============================================================
-   以上是主题样式，不要动。
-   以下几组可以按需注释掉，改完 push，一两分钟后生效。
-   记得强刷（Ctrl + F5），CSS 缓存很深。
+   Tokens：所有颜色与字体只从这里取，规则里不写裸值
+   ============================================================ */
+:root {
+  --news-serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  --news-rule: rgba(128, 128, 128, 0.26);
+  --news-rule-soft: rgba(128, 128, 128, 0.15);
+  --news-veil: rgba(0, 0, 0, 0.58);
+  --news-on-veil: #ffffff;
+  --news-radius: 4px;
+  --news-radius-sm: 2px;
+  --news-measure: 820px;
+  --news-dot: rgba(128, 128, 128, 0.22);
+}
+
+/* 溢出兜底：整个文档横向不出现滚动 */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ============================================================
+   1. 布局
    ============================================================ */
 
-/* ---------- 1. 隐藏首页右侧“最近更新”栏，把宽度让给正文 ---------- */
 #panel-wrapper {
   display: none !important;
 }
 
-/* 主内容原本只占 75% 宽（因为有右栏），现在铺满并限制在 860px */
 #main-wrapper > main,
 #main-wrapper > #tail-wrapper {
   flex: 0 0 auto;
   width: 100%;
-  max-width: 860px;
+  max-width: var(--news-measure);
 }
 
-/* ---------- 2. 隐藏首页顶部的“首页”面包屑 ---------- */
-/* 只在面包屑仅有一项时隐藏，文章页有“首页 > 文章名”两项，会保留 */
 #breadcrumb:has(> span:only-child) {
   display: none !important;
 }
 
-/* ---------- 3. 文章摘要更好读 ---------- */
-.card-text.content {
-  font-size: 0.95rem;
-  line-height: 1.72;
-}
-
-/* ---------- 4. 页脚文字提亮 ---------- */
 footer[aria-label="Site Info"] {
   color: var(--text-color) !important;
   opacity: 0.75;
 }
 
-/* ---------- 5. 分类页卡片：压扁、加圆角、去掉箭头、整块可点 ---------- */
-.card.categories {
-  border-radius: 16px !important;
-  border: 1px solid rgba(128, 128, 128, 0.18) !important;
-  margin-bottom: 0.6rem;
-  overflow: hidden;
-  background-color: var(--card-bg);
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+/* 极淡点阵背景 */
+body {
+  background-image: radial-gradient(var(--news-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
 }
 
-.card.categories:hover {
-  border-color: rgba(128, 128, 128, 0.45) !important;
-  background-color: rgba(127, 127, 127, 0.07);
-}
+/* ============================================================
+   2. 归档页 / 标签页的卡片
+   ============================================================ */
 
-/* 卡片头部压扁：上下留白减半 */
-.card.categories .card-header {
-  position: relative;
-  padding: 0.45rem 1rem !important;
-  border-bottom: none !important;
-  background-color: transparent !important;
-  border-radius: 16px;
-}
-
-/* 隐藏右侧的展开箭头 */
-.card.categories .category-trigger {
-  display: none !important;
-}
-
-/* 把分类链接的点击区扩展到整个卡片头部，点哪都能进去 */
-.card.categories .card-header a[href^="/categories/"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  cursor: pointer;
-  border-radius: 16px;
-}
-
-/* 分类名稍大一点，跟压扁后的比例更协调 */
-.card.categories .card-header a[href^="/categories/"] {
-  font-size: 1.05rem;
-}
-
-/* 标签页（/tags/）同样处理，两个页面外观统一 */
+.card.categories,
 .card.tags {
-  border-radius: 16px !important;
-  border: 1px solid rgba(128, 128, 128, 0.18) !important;
+  border-radius: var(--news-radius) !important;
+  border: 1px solid var(--news-rule-soft) !important;
   margin-bottom: 0.6rem;
   overflow: hidden;
   background-color: var(--card-bg);
-  transition: border-color 0.18s ease, background-color 0.18s ease;
+  transition: border-color 0.18s ease;
 }
 
+.card.categories:hover,
 .card.tags:hover {
-  border-color: rgba(128, 128, 128, 0.45) !important;
-  background-color: rgba(127, 127, 127, 0.07);
+  border-color: var(--news-rule) !important;
 }
 
+.card.categories .card-header,
 .card.tags .card-header {
   position: relative;
   padding: 0.45rem 1rem !important;
   border-bottom: none !important;
   background-color: transparent !important;
-  border-radius: 16px;
+  border-radius: var(--news-radius);
 }
 
+.card.categories .category-trigger,
 .card.tags .tag-trigger {
   display: none !important;
 }
 
+.card.categories .card-header a[href^="/categories/"]::after,
 .card.tags .card-header a[href^="/tags/"]::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 2;
   cursor: pointer;
-  border-radius: 16px;
+  border-radius: var(--news-radius);
 }
 
+.card.categories .card-header a[href^="/categories/"],
 .card.tags .card-header a[href^="/tags/"] {
-  font-size: 1.05rem;
-}
-
-/* ---------- 6. 极淡点阵背景 ---------- */
-/* 浓度 0.22：浅色下是 #e3 左右的灰点，深色下是 #31 左右的亮点，两边都能看见又不抢注意力 */
-body {
-  background-image: radial-gradient(rgba(128, 128, 128, 0.22) 1px, transparent 1px);
-  background-size: 22px 22px;
-  background-attachment: fixed;
+  font-family: var(--news-serif);
+  font-size: 1.02rem;
 }
 
 /* ============================================================
-   7. 影像作品集首页
+   3. 首页
    ============================================================ */
 
 .news-home {
-  padding-top: 0.5rem;
+  padding-top: 0.3rem;
 }
 
-/* 一句话身份 */
+/* 一句话身份，下方一条刊头横线 */
 .news-tagline {
-  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-family: var(--news-serif);
   font-size: 1.28rem;
-  line-height: 1.8;
+  line-height: 1.78;
   color: var(--text-color);
   margin: 0 0 2.2rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--news-rule);
 }
 
-/* 栏目标签 */
+/* 栏目标签：正常字距的衬线小字，无底色块 */
 .news-kicker {
   display: inline-block;
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  padding: 0.28em 0.75em;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.62);
-  color: #fff;
-  backdrop-filter: blur(2px);
+  font-family: var(--news-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0;
+  color: var(--text-muted-color);
 }
 
 .news-kicker-inline {
-  background: rgba(128, 128, 128, 0.18);
-  color: var(--text-muted-color);
-  backdrop-filter: none;
+  margin-bottom: 0.15rem;
 }
 
-/* 置顶作品 */
+/* 置顶作品：图在上，标题与导语在下，标题下一条细线 */
 .news-featured {
   display: block;
   margin-bottom: 2.6rem;
@@ -184,110 +153,138 @@ body {
 }
 
 .news-featured-cover {
-  height: 340px;
-  border-radius: 14px;
-  background-color: rgba(128, 128, 128, 0.13);
+  height: 350px;
+  border-radius: var(--news-radius);
+  background-color: var(--news-rule-soft);
   background-size: cover;
   background-position: center;
-  padding: 14px;
-  transition: transform 0.25s ease;
+  transition: opacity 0.18s ease;
 }
 
 .news-featured:hover .news-featured-cover {
-  transform: translateY(-2px);
+  opacity: 0.88;
+}
+
+.news-featured-body {
+  margin-top: 0.95rem;
 }
 
 .news-featured-body h2 {
-  font-size: 1.75rem;
-  line-height: 1.4;
-  margin: 0.9rem 0 0.45rem;
+  font-family: var(--news-serif);
+  font-size: 1.95rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  margin: 0.2rem 0 0.5rem;
   color: var(--text-color);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .news-featured-body p {
-  font-size: 0.98rem;
-  line-height: 1.75;
+  font-family: var(--news-serif);
+  font-size: 1rem;
+  line-height: 1.78;
   color: var(--text-muted-color);
   margin: 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--news-rule-soft);
 }
 
-/* 区块标题 */
+/* 栏头：名称 + 向右延伸的横线 */
 .news-section-title {
-  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--news-serif);
+  font-size: 0.92rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  color: var(--text-muted-color);
-  margin: 2.4rem 0 1rem;
+  letter-spacing: 0;
+  color: var(--text-color);
+  margin: 2.5rem 0 1.05rem;
+}
+
+.news-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--news-rule);
 }
 
 /* 影像网格 */
 .news-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 1.1rem;
 }
 
 .news-tile {
-  text-decoration: none;
   display: block;
+  text-decoration: none;
+  min-width: 0;
 }
 
 .news-tile-cover {
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 10px;
-  background-color: rgba(128, 128, 128, 0.12);
+  border-radius: var(--news-radius);
+  background-color: var(--news-rule-soft);
   background-size: cover;
   background-position: center;
-  transition: transform 0.2s ease, filter 0.2s ease;
+  transition: opacity 0.18s ease;
 }
 
 .news-tile:hover .news-tile-cover {
-  transform: translateY(-2px);
-  filter: brightness(1.06);
+  opacity: 0.86;
 }
 
 .news-badge {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  font-family: var(--news-serif);
   font-size: 0.72rem;
   line-height: 1;
-  padding: 0.28em 0.55em;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.62);
-  color: #fff;
+  padding: 0.24em 0.5em;
+  border-radius: var(--news-radius-sm);
+  background: var(--news-veil);
+  color: var(--news-on-veil);
+  font-variant-numeric: tabular-nums;
 }
 
 .news-tile h4 {
-  font-size: 0.93rem;
-  font-weight: 400;
+  font-family: var(--news-serif);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.52;
   margin: 0.55rem 0 0;
   color: var(--text-color);
-  white-space: nowrap;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-/* 空状态：虚线占位，结构可见 */
+/* 空状态：虚线占位 */
 .news-slot {
   aspect-ratio: 16 / 9;
-  border: 1px dashed rgba(128, 128, 128, 0.35);
-  border-radius: 10px;
+  border: 1px dashed var(--news-rule);
+  border-radius: var(--news-radius);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--text-muted-color);
-  font-size: 0.82rem;
-  opacity: 0.75;
+  font-family: var(--news-serif);
+  font-size: 0.84rem;
+  opacity: 0.8;
 }
 
 /* 采访 / 文字 双栏 */
 .news-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  margin-top: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.6rem;
 }
 
 .news-list {
@@ -299,85 +296,89 @@ body {
 .news-list li {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  padding: 0.55rem 0;
-  border-bottom: 1px dashed rgba(128, 128, 128, 0.22);
+  gap: 0.9rem;
+  padding: 0.68rem 0;
+  border-bottom: 1px solid var(--news-rule-soft);
 }
 
 .news-list time {
   flex: none;
+  font-family: var(--news-serif);
   font-size: 0.82rem;
   color: var(--text-muted-color);
   font-variant-numeric: tabular-nums;
 }
 
 .news-list a {
+  font-family: var(--news-serif);
+  font-size: 1rem;
+  line-height: 1.55;
   color: var(--text-color);
-  font-size: 0.96rem;
-  line-height: 1.6;
+  min-width: 0;
 }
 
 .news-list a:hover {
-  color: var(--link-color);
-  text-decoration: none;
+  color: var(--text-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 .news-empty {
-  font-size: 0.88rem;
+  font-family: var(--news-serif);
+  font-size: 0.9rem;
   color: var(--text-muted-color);
-  opacity: 0.8;
-  margin: 0.6rem 0;
+  margin: 0.7rem 0;
 }
 
 /* ============================================================
-   8. 作品页（单篇）
+   4. 作品页
    ============================================================ */
 
 .news-post-header {
-  margin-bottom: 2rem;
+  margin-bottom: 1.8rem;
 }
 
 .news-post-header h1 {
-  font-size: 2rem;
-  line-height: 1.38;
-  margin: 0.6rem 0 0.9rem;
+  font-family: var(--news-serif);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+  margin: 0.4rem 0 0.85rem;
   color: var(--text-color);
+  overflow-wrap: break-word;
 }
 
 .news-lede {
-  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
-  font-size: 1.04rem;
+  font-family: var(--news-serif);
+  font-size: 1.06rem;
   line-height: 1.8;
   color: var(--text-color);
-  opacity: 0.88;
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.05rem;
+  padding-bottom: 0.2rem;
 }
 
 .news-meta {
+  font-family: var(--news-serif);
   font-size: 0.84rem;
   color: var(--text-muted-color);
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
 }
 
-.news-meta-dot {
-  opacity: 0.5;
-}
-
-/* 正文衬线 */
 .news-post .content {
-  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
-  font-size: 1.02rem;
-  line-height: 1.9;
+  font-family: var(--news-serif);
+  font-size: 1.04rem;
+  line-height: 1.92;
 }
 
-/* 视频 16:9 */
 .news-video {
   position: relative;
   padding-bottom: 56.25%;
   height: 0;
-  margin: 1.6rem 0;
+  margin: 1.5rem 0;
 }
 
 .news-video iframe {
@@ -386,65 +387,101 @@ body {
   width: 100%;
   height: 100%;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--news-radius);
 }
 
-/* 图片故事：双列流式排布 */
 .news-post[data-type='photo'] .content {
   column-count: 2;
-  column-gap: 12px;
+  column-gap: 10px;
 }
 
 .news-post[data-type='photo'] .content img {
   width: 100%;
-  margin-bottom: 12px;
-  border-radius: 8px;
+  margin-bottom: 10px;
+  border-radius: var(--news-radius);
   break-inside: avoid;
 }
 
 .news-credit {
+  font-family: var(--news-serif);
   font-size: 0.84rem;
   color: var(--text-muted-color);
-  margin-top: 1.4rem;
+  margin-top: 1.3rem;
 }
 
 .news-post-foot {
-  margin-top: 3rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  margin-top: 2.8rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--news-rule);
 }
 
-/* 窄屏 */
+/* ============================================================
+   5. 焦点与减弱动效
+   ============================================================ */
+
+.news-home a:focus-visible,
+.news-post a:focus-visible,
+.news-featured:focus-visible,
+.news-tile:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+  border-radius: var(--news-radius);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-tile-cover,
+  .news-featured-cover,
+  .card.categories,
+  .card.tags {
+    transition: none !important;
+  }
+
+  .news-tile:hover .news-tile-cover,
+  .news-featured:hover .news-featured-cover {
+    opacity: 1 !important;
+  }
+}
+
+/* ============================================================
+   6. 窄屏
+   ============================================================ */
+
 @media (max-width: 900px) {
   .news-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .news-columns {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
   .news-featured-cover {
-    height: 240px;
+    height: 230px;
   }
 }
 
 @media (max-width: 600px) {
   .news-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 0.75rem;
   }
 
   .news-tagline {
-    font-size: 1.12rem;
+    font-size: 1.1rem;
+  }
+
+  .news-featured-cover {
+    height: 200px;
   }
 
   .news-featured-body h2 {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
   }
 
   .news-post-header h1 {
-    font-size: 1.6rem;
+    font-size: 1.58rem;
   }
 
   .news-post[data-type='photo'] .content {

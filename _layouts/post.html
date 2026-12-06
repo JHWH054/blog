@@ -15,8 +15,8 @@ layout: default
 
     <div class="news-meta">
       <time>{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>
-      {% if page.location %}<span class="news-meta-dot">·</span><span>{{ page.location }}</span>{% endif %}
-      {% if page.type == 'video' and page.duration %}<span class="news-meta-dot">·</span><span>{{ page.duration }}</span>{% endif %}
+      {% if page.location %}<span>{{ page.location }}</span>{% endif %}
+      {% if page.type == 'video' and page.duration %}<span>{{ page.duration }}</span>{% endif %}
     </div>
   </header>
 
