@@ -140,3 +140,314 @@ body {
   background-size: 22px 22px;
   background-attachment: fixed;
 }
+
+/* ============================================================
+   7. 影像作品集首页
+   ============================================================ */
+
+.news-home {
+  padding-top: 0.5rem;
+}
+
+/* 一句话身份 */
+.news-tagline {
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-size: 1.28rem;
+  line-height: 1.8;
+  color: var(--text-color);
+  margin: 0 0 2.2rem;
+}
+
+/* 栏目标签 */
+.news-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  padding: 0.28em 0.75em;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  backdrop-filter: blur(2px);
+}
+
+.news-kicker-inline {
+  background: rgba(128, 128, 128, 0.18);
+  color: var(--text-muted-color);
+  backdrop-filter: none;
+}
+
+/* 置顶作品 */
+.news-featured {
+  display: block;
+  margin-bottom: 2.6rem;
+  text-decoration: none;
+}
+
+.news-featured-cover {
+  height: 340px;
+  border-radius: 14px;
+  background-color: rgba(128, 128, 128, 0.13);
+  background-size: cover;
+  background-position: center;
+  padding: 14px;
+  transition: transform 0.25s ease;
+}
+
+.news-featured:hover .news-featured-cover {
+  transform: translateY(-2px);
+}
+
+.news-featured-body h2 {
+  font-size: 1.75rem;
+  line-height: 1.4;
+  margin: 0.9rem 0 0.45rem;
+  color: var(--text-color);
+}
+
+.news-featured-body p {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--text-muted-color);
+  margin: 0;
+}
+
+/* 区块标题 */
+.news-section-title {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--text-muted-color);
+  margin: 2.4rem 0 1rem;
+}
+
+/* 影像网格 */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.news-tile {
+  text-decoration: none;
+  display: block;
+}
+
+.news-tile-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background-color: rgba(128, 128, 128, 0.12);
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.news-tile:hover .news-tile-cover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.news-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 0.28em 0.55em;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+}
+
+.news-tile h4 {
+  font-size: 0.93rem;
+  font-weight: 400;
+  margin: 0.55rem 0 0;
+  color: var(--text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 空状态：虚线占位，结构可见 */
+.news-slot {
+  aspect-ratio: 16 / 9;
+  border: 1px dashed rgba(128, 128, 128, 0.35);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted-color);
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+/* 采访 / 文字 双栏 */
+.news-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 0.5rem;
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed rgba(128, 128, 128, 0.22);
+}
+
+.news-list time {
+  flex: none;
+  font-size: 0.82rem;
+  color: var(--text-muted-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.news-list a {
+  color: var(--text-color);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.news-list a:hover {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+.news-empty {
+  font-size: 0.88rem;
+  color: var(--text-muted-color);
+  opacity: 0.8;
+  margin: 0.6rem 0;
+}
+
+/* ============================================================
+   8. 作品页（单篇）
+   ============================================================ */
+
+.news-post-header {
+  margin-bottom: 2rem;
+}
+
+.news-post-header h1 {
+  font-size: 2rem;
+  line-height: 1.38;
+  margin: 0.6rem 0 0.9rem;
+  color: var(--text-color);
+}
+
+.news-lede {
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-size: 1.04rem;
+  line-height: 1.8;
+  color: var(--text-color);
+  opacity: 0.88;
+  margin: 0 0 1.1rem;
+}
+
+.news-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.news-meta-dot {
+  opacity: 0.5;
+}
+
+/* 正文衬线 */
+.news-post .content {
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  font-size: 1.02rem;
+  line-height: 1.9;
+}
+
+/* 视频 16:9 */
+.news-video {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin: 1.6rem 0;
+}
+
+.news-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+}
+
+/* 图片故事：双列流式排布 */
+.news-post[data-type='photo'] .content {
+  column-count: 2;
+  column-gap: 12px;
+}
+
+.news-post[data-type='photo'] .content img {
+  width: 100%;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  break-inside: avoid;
+}
+
+.news-credit {
+  font-size: 0.84rem;
+  color: var(--text-muted-color);
+  margin-top: 1.4rem;
+}
+
+.news-post-foot {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* 窄屏 */
+@media (max-width: 900px) {
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .news-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .news-featured-cover {
+    height: 240px;
+  }
+}
+
+@media (max-width: 600px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-tagline {
+    font-size: 1.12rem;
+  }
+
+  .news-featured-body h2 {
+    font-size: 1.4rem;
+  }
+
+  .news-post-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .news-post[data-type='photo'] .content {
+    column-count: 1;
+  }
+}

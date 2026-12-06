@@ -1,0 +1,92 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+{% assign featured = site.posts | where: 'featured', true | first %}
+{% assign videos = site.posts | where: 'type', 'video' %}
+{% assign photos = site.posts | where: 'type', 'photo' %}
+{% assign works = videos | concat: photos %}
+{% assign interviews = site.posts | where: 'type', 'interview' %}
+{% assign essays = site.posts | where: 'type', 'essay' %}
+
+<div class="news-home">
+
+  <p class="news-tagline">{{ site.description | strip_newlines }}</p>
+
+  {% if featured %}
+    <a class="news-featured" href="{{ featured.url | relative_url }}">
+      <div class="news-featured-cover" {% if featured.cover %}style="background-image:url('{{ featured.cover | relative_url }}')"{% endif %}>
+        <span class="news-kicker">{{ featured.categories | first | default: '作品' }}</span>
+      </div>
+      <div class="news-featured-body">
+        <h2>{{ featured.title }}</h2>
+        {% if featured.lede %}<p>{{ featured.lede }}</p>{% endif %}
+      </div>
+    </a>
+  {% endif %}
+
+  <section>
+    <h3 class="news-section-title">影像</h3>
+    {% if works.size > 0 %}
+      <div class="news-grid">
+        {% for work in works limit: 6 %}
+          <a class="news-tile" href="{{ work.url | relative_url }}">
+            <div class="news-tile-cover" {% if work.cover %}style="background-image:url('{{ work.cover | relative_url }}')"{% endif %}>
+              <span class="news-badge">
+                {%- if work.type == 'video' -%}
+                  {{ work.duration | default: '视频' }}
+                {%- else -%}
+                  {{ work.count | default: '组照' }} 张
+                {%- endif -%}
+              </span>
+            </div>
+            <h4>{{ work.title }}</h4>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="news-grid">
+        <div class="news-slot"><span>视频作品</span></div>
+        <div class="news-slot"><span>图片故事</span></div>
+        <div class="news-slot"><span>视频作品</span></div>
+      </div>
+    {% endif %}
+  </section>
+
+  <div class="news-columns">
+    <section>
+      <h3 class="news-section-title">采访</h3>
+      {% if interviews.size > 0 %}
+        <ul class="news-list">
+          {% for p in interviews limit: 5 %}
+            <li>
+              <time>{{ p.date | date: '%m-%d' }}</time>
+              <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="news-empty">还没有采访手记</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h3 class="news-section-title">文字</h3>
+      {% if essays.size > 0 %}
+        <ul class="news-list">
+          {% for p in essays limit: 5 %}
+            <li>
+              <time>{{ p.date | date: '%m-%d' }}</time>
+              <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="news-empty">还没有文章</p>
+      {% endif %}
+    </section>
+  </div>
+
+</div>

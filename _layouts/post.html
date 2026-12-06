@@ -1,0 +1,49 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+<article class="news-post" data-type="{{ page.type | default: 'essay' }}">
+  <header class="news-post-header">
+    <span class="news-kicker news-kicker-inline">{{ page.categories | first | default: '文字' }}</span>
+    <h1>{{ page.title }}</h1>
+
+    {% if page.lede %}
+      <p class="news-lede">{{ page.lede }}</p>
+    {% endif %}
+
+    <div class="news-meta">
+      <time>{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>
+      {% if page.location %}<span class="news-meta-dot">·</span><span>{{ page.location }}</span>{% endif %}
+      {% if page.type == 'video' and page.duration %}<span class="news-meta-dot">·</span><span>{{ page.duration }}</span>{% endif %}
+    </div>
+  </header>
+
+  {% if page.type == 'video' %}
+    {% if page.video_embed %}
+      <div class="news-video">{{ page.video_embed }}</div>
+    {% elsif page.bili %}
+      <div class="news-video">
+        <iframe
+          src="//player.bilibili.com/player.html?bvid={{ page.bili }}&autoplay=0&high_quality=1"
+          scrolling="no"
+          frameborder="0"
+          allowfullscreen="true"
+        ></iframe>
+      </div>
+    {% endif %}
+  {% endif %}
+
+  <div class="content">
+    {{ content }}
+  </div>
+
+  {% if page.type == 'photo' and page.count %}
+    <p class="news-credit">共 {{ page.count }} 张{% if page.location %} · 摄于 {{ page.location }}{% endif %}</p>
+  {% endif %}
+
+  <div class="news-post-foot">
+    {% include post-sharing.html lang=lang %}
+  </div>
+</article>
